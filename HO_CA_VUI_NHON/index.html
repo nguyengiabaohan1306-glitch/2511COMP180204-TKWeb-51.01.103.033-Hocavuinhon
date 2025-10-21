@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Hồ cá vui nhộn</title>
+  <link rel="stylesheet" href="mystyle.css">
+</head>
+
+<body>
+  <div id="content">
+    <div id="shark">
+      <img src="images/shark.png" width="auto" height="auto">
+    </div>
+    <div id="turtle">
+      <img src="images/turtle.png" width="auto" height="auto">
+    </div>
+    <div id="diver1">
+      <img src="images/diver1.png" width="auto" height="auto">
+    </div>
+    <div id="diver2">
+      <img src="images/diver2.png" width="auto" height="auto">
+    </div>
+    <div id="diver3">
+      <img src="images/diver3.png" width="auto" height="auto">
+    </div>
+    <div id="goldFishSchool">
+      <img src="images/goldFishSchool.png" width="auto" height="auto">
+    </div>
+  </div>
+
+  <div class="controls">
+    <button id="bgBtn" onclick="changeBackground()">Đổi cảnh biển 🌅</button>
+    <button id="musicBtn" onclick="toggleMusic()">🎵 Bật/Tắt nhạc</button>
+    <audio id="music" src="music/babyshark.m4a"></audio>
+  </div>
+
+  <script>
+    // Danh sách các ảnh gif làm nền
+    const backgrounds = [
+      "gif/sea1.gif",
+      "gif/sea2.gif",
+      "gif/sea3.gif",
+      "gif/sea4.gif"
+    ];
+    let index = 0;
+
+    // Hàm đổi nền
+    function changeBackground() {
+      index = (index + 1) % backgrounds.length;
+      document.body.style.backgroundImage = `url('${backgrounds[index]}')`;
+    }
+
+    // Phát / dừng nhạc
+    const audio = document.getElementById('music');
+
+    function toggleMusic() {
+      if (audio.paused) {
+        audio.play();
+      } else {
+        audio.pause();
+      }
+    }
+
+    // Tạo bong bóng nổi lên
+    function createBubble() {
+      const bubble = document.createElement('div');
+      bubble.classList.add('bubble');
+
+      // vị trí ngang ngẫu nhiên
+      bubble.style.left = Math.random() * window.innerWidth + 'px';
+
+      // kích thước ngẫu nhiên
+      const size = 20 + Math.random() * 60;
+      bubble.style.width = bubble.style.height = size + 'px';
+
+      // tốc độ bay khác nhau
+      const duration = 5 + Math.random() * 5;
+      bubble.style.animationDuration = duration + 's';
+
+      // thêm vào body
+      document.body.appendChild(bubble);
+
+      // xoá sau khi animation kết thúc
+      setTimeout(() => bubble.remove(), duration * 1000);
+    }
+
+    // tạo bong bóng liên tục
+    setInterval(createBubble, 500);
+  </script>
+</body>
+</html>
